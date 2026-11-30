@@ -311,7 +311,7 @@ export type OpenAPIListenHubVoiceTaskStatus =
 	| 'success'
 	| 'failed';
 export interface OpenAPICreateListenHubVoiceParams {
-	/** Defaults to 1.5; 1.0 is accepted as a compatible request alias. */
+	/** Defaults to 1.5; selecting 1.0 uses the older model. */
 	model?: 'listenhub-voice-1.5' | 'listenhub-voice-1.0';
 	/** Required, trimmed, max 1400 chars. */
 	text: string;

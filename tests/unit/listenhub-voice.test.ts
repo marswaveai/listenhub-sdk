@@ -148,7 +148,7 @@ describe.each([
 		'OpenAPI',
 		() => new OpenAPIClient({baseURL: 'https://api.test.com/openapi', apiKey: 'test-key'}),
 	],
-] as const)('%s voice model compatibility', (_name, createClient) => {
+] as const)('%s voice model selection', (_name, createClient) => {
 	it.each(['listenhub-voice-1.5', 'listenhub-voice-1.0'] as const)(
 		'preserves the requested %s model',
 		async (model) => {

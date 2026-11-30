@@ -389,7 +389,7 @@ await client.createPixVerseVideoGeneration({
 
 ### ListenHub Voice (listenhub-voice-1.5)
 
-New requests default to `listenhub-voice-1.5`; `listenhub-voice-1.0` remains a compatible request alias. Existing tasks retain their actual model. Pure sound effects retain the 1.0 compatibility path when 1.5 explicitly rejects a request for missing speech content. Check the returned task's `model` for the model used. Pricing remains 30 credits/minute, calculated by the second and rounded up per task, with a minimum of 1 credit.
+New requests default to `listenhub-voice-1.5`. Set `model: 'listenhub-voice-1.0'` to use 1.0; it is a separate model choice, not an alias for 1.5. Existing tasks retain their actual model. Use 1.0 for pure sound effects. For 1.5 reference audio, use WAV or MP3; Ogg/Opus and PCM references require selecting 1.0 or providing a WAV/MP3 file. The service does not transcode reference audio. Pricing remains 30 credits/minute, calculated by the second and rounded up per task, with a minimum of 1 credit.
 
 | Method                             | Description                                        |
 | ---------------------------------- | -------------------------------------------------- |
