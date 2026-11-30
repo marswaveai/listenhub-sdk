@@ -7,7 +7,6 @@
  * `/v1/listenhub-voice/estimate-credits` are intentionally not part of the SDK surface.
  */
 
-/** The only supported model. Must stay in sync with the server enum. */
 /** New tasks default to 1.5; 1.0 remains a compatible request alias. */
 export type ListenHubVoiceModel = 'listenhub-voice-1.5' | 'listenhub-voice-1.0';
 
