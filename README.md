@@ -160,7 +160,7 @@ Once the server is reachable, connection-layer errors give way to structured one
 | [`examples/create-ai-image.ts`](examples/create-ai-image.ts)               | AI image generation from a prompt                |
 | [`examples/music.ts`](examples/music.ts)                                   | Music generation and cover from audio            |
 | [`examples/video-generation.ts`](examples/video-generation.ts)             | Video generation with SeeDance2.0                |
-| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice generation (listenhub-voice-1.0) |
+| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice generation (listenhub-voice-1.5) |
 
 ## Documentation
 
@@ -387,7 +387,9 @@ await client.createPixVerseVideoGeneration({
 });
 ```
 
-### ListenHub Voice (listenhub-voice-1.0)
+### ListenHub Voice (listenhub-voice-1.5)
+
+New requests default to `listenhub-voice-1.5`; `listenhub-voice-1.0` remains a compatible request alias. Existing tasks retain their actual model. Pure sound effects retain the 1.0 compatibility path when 1.5 explicitly rejects a request for missing speech content. Check the returned task's `model` for the model used. Pricing remains 30 credits/minute, calculated by the second and rounded up per task, with a minimum of 1 credit.
 
 | Method                             | Description                                        |
 | ---------------------------------- | -------------------------------------------------- |

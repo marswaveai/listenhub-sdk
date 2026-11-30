@@ -1,4 +1,4 @@
-// Generate audio with listenhub-voice-1.0, poll for the result, and list recent tasks.
+// Generate audio with listenhub-voice-1.5, poll for the result, and list recent tasks.
 //
 // Run: pnpm exec tsx examples/listenhub-voice.ts
 

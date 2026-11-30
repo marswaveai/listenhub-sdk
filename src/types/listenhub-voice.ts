@@ -1,5 +1,5 @@
 /**
- * ListenHub Voice (`listenhub-voice-1.0`) types for {@link ListenHubClient} (camelCase).
+ * ListenHub Voice types for {@link ListenHubClient} (camelCase).
  *
  * Source of truth: listenhub-api-server `src/openapi-controllers/seed-audio.ts`,
  * `src/service/seed-audio/{request,index}.ts`, and `api-docs/listenhub.yaml`.
@@ -8,7 +8,8 @@
  */
 
 /** The only supported model. Must stay in sync with the server enum. */
-export type ListenHubVoiceModel = 'listenhub-voice-1.0';
+/** New tasks default to 1.5; 1.0 remains a compatible request alias. */
+export type ListenHubVoiceModel = 'listenhub-voice-1.5' | 'listenhub-voice-1.0';
 
 /**
  * Public task statuses. The internal `pending_payment` state is never exposed —

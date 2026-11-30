@@ -1,5 +1,6 @@
 import {describe, it, expect, vi, beforeEach, afterEach} from 'vitest';
 import {ListenHubClient} from '../../src/listenhub';
+import {OpenAPIClient} from '../../src/openapi-client';
 
 const mockFetch = vi.fn();
 
@@ -139,4 +140,21 @@ describe('ListenHub Voice methods', () => {
 		expect(result.items[0].id).toBe('sa-1');
 		expect(result.total).toBe(1);
 	});
+});
+
+describe.each([
+	['APP', () => new ListenHubClient({baseURL: 'https://api.test.com/api'})],
+	[
+		'OpenAPI',
+		() => new OpenAPIClient({baseURL: 'https://api.test.com/openapi', apiKey: 'test-key'}),
+	],
+] as const)('%s voice model compatibility', (_name, createClient) => {
+	it.each(['listenhub-voice-1.5', 'listenhub-voice-1.0'] as const)(
+		'preserves the requested %s model',
+		async (model) => {
+			mockJsonResponse({taskId: 'voice-model', status: 'pending'});
+			await createClient().createListenHubVoice({model, text: '欢迎收听。'});
+			expect((await capturedRequest()).body).toEqual({model, text: '欢迎收听。'});
+		},
+	);
 });
