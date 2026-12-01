@@ -607,6 +607,13 @@ export class ListenHubClient {
 		return this.api.get(`v1/listenhub-voice/tasks/${taskId}`).json<ListenHubVoiceTaskDetail>();
 	}
 
+	/** Retry saving already-generated files; does not start another paid generation. */
+	async retryListenHubVoiceTaskOutput(taskId: string): Promise<CreateListenHubVoiceResponse> {
+		return this.api
+			.post(`v1/listenhub-voice/tasks/${taskId}/retry`)
+			.json<CreateListenHubVoiceResponse>();
+	}
+
 	async listListenHubVoiceTasks(
 		params: ListListenHubVoiceTasksParams = {},
 	): Promise<ListListenHubVoiceTasksResponse> {

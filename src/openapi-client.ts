@@ -323,6 +323,15 @@ export class OpenAPIClient {
 	async getListenHubVoiceTask(taskId: string): Promise<OpenAPIListenHubVoiceTaskDetail> {
 		return this.api.get(`v1/listenhub-voice/tasks/${taskId}`).json();
 	}
+	/** Retry saving already-generated files; does not start another paid generation. */
+	async retryListenHubVoiceTaskOutput(
+		taskId: string,
+	): Promise<OpenAPICreateListenHubVoiceResponse> {
+		return this.api
+			.post(`v1/listenhub-voice/tasks/${taskId}/retry`)
+			.json<OpenAPICreateListenHubVoiceResponse>();
+	}
+
 	async listListenHubVoiceTasks(
 		params?: OpenAPIListListenHubVoiceTasksParams,
 	): Promise<OpenAPIListListenHubVoiceTasksResponse> {
