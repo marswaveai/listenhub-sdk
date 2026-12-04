@@ -1,5 +1,6 @@
 import {describe, it, expect, vi, beforeEach, afterEach} from 'vitest';
 import {ListenHubClient} from '../../src/listenhub';
+import {OpenAPIClient} from '../../src/openapi-client';
 
 const mockFetch = vi.fn();
 
@@ -138,5 +139,47 @@ describe('ListenHub Voice methods', () => {
 		expect(result.items).toHaveLength(1);
 		expect(result.items[0].id).toBe('sa-1');
 		expect(result.total).toBe(1);
+	});
+});
+
+describe.each([
+	['APP', () => new ListenHubClient({baseURL: 'https://api.test.com/api'})],
+	[
+		'OpenAPI',
+		() => new OpenAPIClient({baseURL: 'https://api.test.com/openapi', apiKey: 'test-key'}),
+	],
+] as const)('%s voice model selection', (_name, createClient) => {
+	it.each(['listenhub-voice-1.5', 'listenhub-voice-1.0'] as const)(
+		'preserves the requested %s model',
+		async (model) => {
+			mockJsonResponse({taskId: 'voice-model', status: 'pending'});
+			await createClient().createListenHubVoice({model, text: '欢迎收听。'});
+			expect((await capturedRequest()).body).toEqual({model, text: '欢迎收听。'});
+		},
+	);
+	it('passes video translation without a text prompt and retains output selections', async () => {
+		const params = {
+			mode: 'dubbing' as const,
+			video: {url: 'https://example.com/source.mp4'},
+			dubbing: {
+				targetLanguage: 'en',
+				customSubtitle: {format: 'srt' as const, url: 'https://example.com/translation.srt'},
+			},
+			include: ['video_url', 'subtitles.srt'] as Array<'video_url' | 'subtitles.srt'>,
+		};
+		mockJsonResponse({taskId: 'translation', status: 'pending'});
+		await createClient().createListenHubVoice(params);
+		expect((await capturedRequest()).body).toEqual(params);
+	});
+
+	it('recovers an existing task without submitting another generation', async () => {
+		mockJsonResponse({taskId: 'existing-task', status: 'uploading'});
+		const result = await createClient().retryListenHubVoiceTaskOutput('existing-task');
+		const req = await capturedRequest();
+		expect(req.url).toMatch(/v1\/listenhub-voice\/tasks\/existing-task\/retry$/);
+		expect(req.method).toBe('POST');
+		expect(req.body).toBeUndefined();
+		expect(mockFetch).toHaveBeenCalledTimes(1);
+		expect(result).toEqual({taskId: 'existing-task', status: 'uploading'});
 	});
 });

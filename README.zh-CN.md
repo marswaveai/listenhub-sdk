@@ -160,7 +160,7 @@ DOMAIN_BASE_URLS.app.api; // 'https://api.listenhub.app/api'
 | [`examples/create-ai-image.ts`](examples/create-ai-image.ts)               | 从提示词生成 AI 图片                        |
 | [`examples/music.ts`](examples/music.ts)                                   | 音乐生成与音频翻唱                          |
 | [`examples/video-generation.ts`](examples/video-generation.ts)             | SeeDance2.0 视频生成                        |
-| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice 生成（listenhub-voice-1.0） |
+| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice 生成（listenhub-voice-1.5） |
 
 ## 文档
 
@@ -386,7 +386,9 @@ await client.createPixVerseVideoGeneration({
 });
 ```
 
-### ListenHub Voice（listenhub-voice-1.0）
+### ListenHub Voice（listenhub-voice-1.5）
+
+新请求默认使用 `listenhub-voice-1.5`。设置 `model: 'listenhub-voice-1.0'` 会真实使用 1.0，不是 1.5 的别名；历史任务保留实际模型。纯音效请选择 1.0。1.5 参考音频使用 WAV 或 MP3；Ogg/Opus、PCM 参考音频需选择 1.0 或提供 WAV/MP3 文件，服务端不做参考音频转码。价格维持 30 积分/分钟，按秒计算、整单向上取整，最低 1 积分。
 
 | 方法                               | 说明                                    |
 | ---------------------------------- | --------------------------------------- |

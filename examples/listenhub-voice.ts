@@ -1,4 +1,4 @@
-// Generate audio with listenhub-voice-1.0, poll for the result, and list recent tasks.
+// Generate audio with listenhub-voice-1.5, poll for the result, and list recent tasks.
 //
 // Run: pnpm exec tsx examples/listenhub-voice.ts
 
@@ -8,7 +8,7 @@ const client = await login();
 
 // --- Create task (single voice) ---
 // `voices[].id` is a ListenHub speakerInnerId or an official platform voice_type.
-// text <= 1400 chars; durationHint 1-110. `voices` and `image` are mutually exclusive.
+// text <= 1400 chars; durationHint 1-360 on 1.5 (1-110 on 1.0). `voices` and `image` are mutually exclusive.
 const task = await client.createListenHubVoice({
 	text: '欢迎收听 ListenHub，今天我们聊聊 ListenHub Voice 的用法。',
 	voices: [{type: 'speaker', id: 'zh_female_wanwanxiaohe_moon_bigtts'}],

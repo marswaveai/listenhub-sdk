@@ -160,7 +160,7 @@ Once the server is reachable, connection-layer errors give way to structured one
 | [`examples/create-ai-image.ts`](examples/create-ai-image.ts)               | AI image generation from a prompt                |
 | [`examples/music.ts`](examples/music.ts)                                   | Music generation and cover from audio            |
 | [`examples/video-generation.ts`](examples/video-generation.ts)             | Video generation with SeeDance2.0                |
-| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice generation (listenhub-voice-1.0) |
+| [`examples/listenhub-voice.ts`](examples/listenhub-voice.ts)               | ListenHub Voice generation (listenhub-voice-1.5) |
 
 ## Documentation
 
@@ -387,15 +387,29 @@ await client.createPixVerseVideoGeneration({
 });
 ```
 
-### ListenHub Voice (listenhub-voice-1.0)
+### ListenHub Voice (listenhub-voice-1.5)
 
-| Method                             | Description                                        |
-| ---------------------------------- | -------------------------------------------------- |
-| `createListenHubVoice(params)`     | Create a ListenHub Voice generation task           |
-| `getListenHubVoiceTask(taskId)`    | Get ListenHub Voice task status and audio URL      |
-| `listListenHubVoiceTasks(params?)` | List ListenHub Voice tasks with optional filtering |
+New requests default to `listenhub-voice-1.5`. Set `model: 'listenhub-voice-1.0'` to use 1.0; it is a separate model choice, not an alias for 1.5. Existing tasks retain their actual model. Use 1.0 for pure sound effects. For 1.5 reference audio, use WAV or MP3; Ogg/Opus and PCM references require selecting 1.0 or providing a WAV/MP3 file. The service does not transcode reference audio. Audio creation costs 30 credits/minute. Video sound costs 180, video translation 120, and audio separation 10.5 credits/minute. Separation bills the combined duration of all output tracks. Each task is billed by the second, rounded up to a whole credit, with a minimum of 1 credit.
 
-Constraints (enforced server-side): `text` <= 1400 chars; `voices` 1-3 items; `voices` and `image` are mutually exclusive; `durationHint` in `[1, 110]`. `audioUrl` is only present when `status === 'success'`.
+| Method                                  | Description                                        |
+| --------------------------------------- | -------------------------------------------------- |
+| `createListenHubVoice(params)`          | Create a ListenHub Voice generation task           |
+| `getListenHubVoiceTask(taskId)`         | Get ListenHub Voice task status and audio URL      |
+| `listListenHubVoiceTasks(params?)`      | List ListenHub Voice tasks with optional filtering |
+| `retryListenHubVoiceTaskOutput(taskId)` | Recover already-generated files on the same task   |
+
+Constraints (enforced server-side): app text limit 1400 chars; up to 6 optional reference voices and 360 seconds on 1.5 (3 voices and 110 seconds on 1.0). Image input cannot be combined with voices or video. Only 1.5 supports `reference_video`, `dubbing`, and `separate`. Dubbing must omit `text`, takes `video.url` and `dubbing.targetLanguage`, and allows either a custom UTF-8 SRT or a glossary. Dubbing and separation do not accept speech-rate, pitch or loudness transforms.
+
+A successful task exposes `outputs` for audio, video, and subtitles; `audioUrl` remains the first audio URL. `audioDuration` is playback time, while `billableDuration` is the provider's billing duration in seconds. If `retryableOutput` is true, call `retryListenHubVoiceTaskOutput(taskId)` to recover the same task's generated files without another paid generation. Expired files require explicitly submitting a new generation.
+
+```typescript
+const {taskId} = await client.createListenHubVoice({
+	mode: 'dubbing',
+	video: {url: 'https://example.com/source.mp4'},
+	dubbing: {targetLanguage: 'en', dialogueEnhancement: 'medium'},
+	include: ['video_url', 'subtitles.srt', 'subtitles_source.srt'],
+});
+```
 
 ```ts
 // Single voice (id is a ListenHub speakerInnerId or an official platform voice_type)

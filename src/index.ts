@@ -161,6 +161,11 @@ export type {
 } from './types/video-generation.js';
 export type {
 	ListenHubVoiceModel,
+	ListenHubVoiceMode,
+	ListenHubVoiceInclude,
+	ListenHubVoiceDubbing,
+	ListenHubVoiceModeParams,
+	ListenHubVoiceOutput,
 	ListenHubVoiceTaskStatus,
 	ListenHubVoiceFormat,
 	ListenHubVoiceVoice,
