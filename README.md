@@ -251,7 +251,7 @@ await client.createMusicRemix({
 const {result} = await client.describeMusic({audio, audioFilename: 'song.mp3'});
 ```
 
-### Video Generation (SeeDance2.0 / HappyHorse / PixVerse)
+### Video Generation (Seedance / Wan 3.0 / MiniMax H3 / PixVerse)
 
 | Method                                   | Description                                         |
 | ---------------------------------------- | --------------------------------------------------- |
@@ -263,7 +263,7 @@ const {result} = await client.describeMusic({audio, audioFilename: 'song.mp3'});
 | `createPixVerseVideoGeneration(params)`  | Create a PixVerse video generation task             |
 | `estimatePixVerseVideoCredits(params)`   | Estimate PixVerse credit cost before generating     |
 
-Supported models: `doubao-seedance-2-pro`, `doubao-seedance-2-fast`, `happyhorse`, `wan3.0-video`, `wan3.0-video-prime`, `MiniMax-H3`; PixVerse: `pixverse`, `v6`, `v5`, `v4.5`
+Supported models: `doubao-seedance-2-pro`, `doubao-seedance-2-fast`, `doubao-seedance-2-5`, `wan3.0-video`, `wan3.0-video-prime`, `MiniMax-H3`; PixVerse: `pixverse`, `v6`, `v5`, `v4.5`
 
 `MiniMax-H3` takes `768p` / `2k` resolutions (no `480p` / `720p` / `1080p`) and 4-15s durations; every
 other model rejects `768p` and `2k`. It ignores `seed` and `generateAudio` — its output always carries
@@ -300,43 +300,6 @@ await client.createVideoGeneration({
 	referenceImages: [{role: 'first_frame', width: 1080, height: 1920, size: 3_600_000}],
 	resolution: '720p',
 	duration: 5,
-});
-```
-
-**HappyHorse examples:**
-
-```ts
-// Text-to-Video
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [{type: 'text', text: '一只猫在月球上跳舞'}],
-	resolution: '720p',
-	ratio: '4:5',
-	duration: 5,
-});
-
-// Image-to-Video
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [
-		{type: 'text', text: '让画面动起来'},
-		{type: 'image_url', image_url: {url: 'https://...'}, role: 'first_frame'},
-	],
-	resolution: '1080p',
-	duration: 5,
-});
-
-// Video-Edit
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [
-		{type: 'text', text: '将背景替换为星空'},
-		{type: 'video_url', video_url: {url: 'https://...'}, role: 'reference_video'},
-	],
-	resolution: '720p',
-	duration: 5,
-	inputVideoDuration: 10,
-	audioSetting: 'origin',
 });
 ```
 

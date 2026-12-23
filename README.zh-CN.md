@@ -250,7 +250,7 @@ await client.createMusicRemix({
 const {result} = await client.describeMusic({audio, audioFilename: 'song.mp3'});
 ```
 
-### 视频生成（SeeDance2.0 / HappyHorse / PixVerse）
+### 视频生成（Seedance / Wan 3.0 / MiniMax H3 / PixVerse）
 
 | 方法                                     | 说明                               |
 | ---------------------------------------- | ---------------------------------- |
@@ -262,7 +262,7 @@ const {result} = await client.describeMusic({audio, audioFilename: 'song.mp3'});
 | `createPixVerseVideoGeneration(params)`  | 创建 PixVerse 视频生成任务         |
 | `estimatePixVerseVideoCredits(params)`   | 生成前预估 PixVerse 积分消耗       |
 
-支持的模型：`doubao-seedance-2-pro`、`doubao-seedance-2-fast`、`happyhorse`、`wan3.0-video`、`wan3.0-video-prime`、`MiniMax-H3`；PixVerse：`pixverse`、`v6`、`v5`、`v4.5`
+支持的模型：`doubao-seedance-2-pro`、`doubao-seedance-2-fast`、`doubao-seedance-2-5`、`wan3.0-video`、`wan3.0-video-prime`、`MiniMax-H3`；PixVerse：`pixverse`、`v6`、`v5`、`v4.5`
 
 `MiniMax-H3` 的分辨率只有 `768p` / `2k`（没有 `480p` / `720p` / `1080p`），时长 4–15 秒；其余模型不接受
 `768p` 和 `2k`。它会忽略 `seed` 与 `generateAudio`——出片恒带音轨，且无法通过 seed 复现。逐模型约束见
@@ -299,43 +299,6 @@ await client.createVideoGeneration({
 	referenceImages: [{role: 'first_frame', width: 1080, height: 1920, size: 3_600_000}],
 	resolution: '720p',
 	duration: 5,
-});
-```
-
-**HappyHorse 示例：**
-
-```ts
-// 文生视频
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [{type: 'text', text: '一只猫在月球上跳舞'}],
-	resolution: '720p',
-	ratio: '4:5',
-	duration: 5,
-});
-
-// 图生视频
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [
-		{type: 'text', text: '让画面动起来'},
-		{type: 'image_url', image_url: {url: 'https://...'}, role: 'first_frame'},
-	],
-	resolution: '1080p',
-	duration: 5,
-});
-
-// 视频编辑
-await client.createVideoGeneration({
-	model: 'happyhorse',
-	content: [
-		{type: 'text', text: '将背景替换为星空'},
-		{type: 'video_url', video_url: {url: 'https://...'}, role: 'reference_video'},
-	],
-	resolution: '720p',
-	duration: 5,
-	inputVideoDuration: 10,
-	audioSetting: 'origin',
 });
 ```
 

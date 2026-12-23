@@ -2,7 +2,6 @@ export type VideoGenerationModel =
 	| 'doubao-seedance-2-pro'
 	| 'doubao-seedance-2-fast'
 	| 'doubao-seedance-2-5'
-	| 'happyhorse'
 	| 'wan3.0-video'
 	| 'wan3.0-video-prime'
 	| 'MiniMax-H3';
@@ -122,8 +121,6 @@ export interface UploadedVideoReferenceImage {
  * Parameters for creating a video generation task.
  *
  * Model-specific constraints (enforced server-side):
- * - `happyhorse`: no 480p resolution; no `last_frame` or `audio_url` content; ratio supports 4:5/5:4;
- *   min duration 3s; max prompt length 2500 chars; inputVideoDuration range [3,60]
  * - Seedance 2.0 Pro/Fast: duration 4–15s, 3000 characters, 9 images/3 videos/3 audios;
  *   audio requires a visual input; Fast supports 480p/720p only.
  * - Seedance 2.5: duration 4–30s or -1, 5000 characters, 30 images/10 videos/10 audios;
@@ -160,8 +157,6 @@ export interface CreateVideoGenerationParams {
 	/** Reference video dimensions/duration used by Seedance validation. Prefer this over embedding metadata in content. */
 	referenceVideos?: VideoReferenceVideoMeta[];
 	referenceAudios?: VideoReferenceAudioMeta[];
-	/** Audio handling for happyhorse video-edit mode. Only effective when model is 'happyhorse' and content includes a video_url. */
-	audioSetting?: 'auto' | 'origin';
 }
 
 export interface ListVideoGenerationTasksParams {
