@@ -203,7 +203,6 @@ export interface OpenAPICreateVideoGenerationParams {
 		| 'doubao-seedance-2-pro'
 		| 'doubao-seedance-2-fast'
 		| 'doubao-seedance-2-5'
-		| 'happyhorse'
 		| 'wan3.0-video'
 		| 'wan3.0-video-prime'
 		| 'MiniMax-H3';
@@ -245,8 +244,6 @@ export interface OpenAPICreateVideoGenerationParams {
 	referenceImages?: OpenAPIVideoReferenceImageMeta[];
 	referenceVideos?: OpenAPIVideoReferenceVideoMeta[];
 	referenceAudios?: OpenAPIVideoReferenceAudioMeta[];
-	/** Audio handling for happyhorse video-edit mode. Only effective when model is 'happyhorse' and content includes a video_url. */
-	audioSetting?: 'auto' | 'origin';
 }
 export interface OpenAPICreateVideoGenerationResponse {
 	taskId: string;
@@ -316,7 +313,6 @@ export interface OpenAPIEstimateVideoCreditsParams {
 		| 'doubao-seedance-2-pro'
 		| 'doubao-seedance-2-fast'
 		| 'doubao-seedance-2-5'
-		| 'happyhorse'
 		| 'wan3.0-video'
 		| 'wan3.0-video-prime'
 		| 'MiniMax-H3';
